@@ -1,0 +1,20 @@
+name: 'HTMB Fresh'
+type: theme
+description: 'Clean custom theme for Hey, That’s My Bot, based on Radix.'
+core_version_requirement: ^10 || ^11
+base theme: radix
+libraries:
+  - htmb_fresh/global
+
+# All common regions so Drupal won’t disable blocks.
+regions:
+  header: 'Header'
+  primary_menu: 'Primary menu'
+  secondary_menu: 'Secondary menu'
+  breadcrumb: 'Breadcrumb'
+  highlighted: 'Highlighted'
+  help: 'Help'
+  content: 'Content'
+  sidebar_first: 'Sidebar first'
+  sidebar_second: 'Sidebar second'
+  footer: 'Footer'

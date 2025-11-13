@@ -1,0 +1,421 @@
+/* =========================================================
+   HTMB Fresh — Dark/Neon Style (FULL FILE REPLACEMENT)
+   ========================================================= */
+
+/* ===============================
+   HEADER LAYOUT
+   =============================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+}
+
+/* Left: logo */
+.header-left {
+  display: flex;
+  align-items: center;
+}
+.header-left img {
+  height: 100px;
+  width: auto;
+}
+
+/* Center: site title/tagline */
+.header-center {
+  flex: 1 1 auto;
+  text-align: center;
+}
+.header-center .site-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--link-hover);
+  margin: 0;
+  text-shadow: var(--glow);
+}
+.header-center .site-tagline {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+/* Right: menu + selene */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.primary-menu ul.menu {
+  list-style: none;
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+}
+.primary-menu ul.menu > li > a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  transition: background .15s ease, color .15s ease;
+}
+.primary-menu ul.menu > li > a:hover,
+.primary-menu ul.menu > li > a.is-active {
+  background: rgba(34, 211, 238, 0.1);
+  color: var(--link-hover);
+}
+
+/* Selene chip (already styled, slightly smaller for balance) */
+.selene-status {
+  padding: 0.25rem 0.55rem;
+  font-size: 0.6rem;
+}
+
+
+:root {
+  /* Core palette */
+  --bg: #0b0e13;              /* page background (ink) */
+  --surface: #0f131a;         /* card/section surface */
+  --surface-2: #121722;       /* header/nav surface */
+  --border: rgba(147, 197, 253, 0.08);
+  --text: #e6edf6;            /* primary text */
+  --text-muted: #9aa7b5;      /* secondary text */
+  --link: #7dd3fc;            /* light cyan */
+  --link-hover: #a5f3fc;      /* brighter cyan */
+
+  /* Neon accent */
+  --accent: #22d3ee;          /* cyan accent */
+  --accent-2: #60a5fa;        /* blue accent */
+  --glow: 0 0 12px rgba(34, 211, 238, 0.45),
+          0 0 24px rgba(34, 211, 238, 0.25);
+
+  /* Selene */
+  --chip-bg: #0d1420;
+  --chip-dot: #10b981;
+
+  /* Layout */
+  --radius: 14px;
+  --gap: 1.25rem;
+  --wrap: 1120px;
+}
+
+/* =============== Base / Reset =============== */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(1200px 800px at 20% -10%, rgba(34, 211, 238, 0.10), transparent 50%),
+              radial-gradient(900px 600px at 90% 10%, rgba(96, 165, 250, 0.10), transparent 60%),
+              var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
+               "Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol", "Noto Color Emoji";
+  line-height: 1.6;
+}
+
+/* Smooth links with neon-y hover */
+a {
+  color: var(--link);
+  text-decoration: none;
+  transition: color .15s ease, text-shadow .15s ease;
+}
+a:hover {
+  color: var(--link-hover);
+  text-shadow: var(--glow);
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+  color: #eef5ff;
+  margin-top: 0;
+}
+
+/* =============== Header / Nav =============== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.07), rgba(34, 211, 238, 0.00) 60%) , var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 18px rgba(0,0,0,0.35);
+}
+
+/* Thin neon underline across the header */
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+  filter: blur(0.2px);
+  opacity: 0.9;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Branding (logo + name) */
+.site-branding,
+.block-system-branding-block {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* 100px logo per your spec */
+.site-branding img,
+.block-system-branding-block img {
+  height: 100px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 2px 10px rgba(0,0,0,0.35));
+}
+
+/* Optional site name styling (if printed) */
+.site-name, .site-branding__name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text);
+  letter-spacing: .2px;
+}
+
+/* Primary menu (region markup rendered into .primary-menu in page.html.twig) */
+.primary-menu {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+.primary-menu ul.menu {
+  list-style: none;
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.primary-menu ul.menu > li > a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .45rem .85rem;
+  border-radius: 999px;
+  color: var(--text);
+  border: 1px solid transparent;
+  transition: background .15s ease, border-color .15s ease, text-shadow .15s ease;
+}
+
+.primary-menu ul.menu > li > a:hover,
+.primary-menu ul.menu > li > a.is-active {
+  background: rgba(34, 211, 238, 0.10);
+  border-color: rgba(34, 211, 238, 0.25);
+  text-shadow: var(--glow);
+}
+
+/* =============== Selene status chip =============== */
+
+.selene-status {
+  margin-left: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  background: var(--chip-bg);
+  color: #e2f7ff;
+  padding: .28rem .6rem;
+  border-radius: 999px;
+  font-size: .66rem;
+  line-height: 1;
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  box-shadow: inset 0 0 8px rgba(34, 211, 238, 0.12);
+}
+
+.selene-status__dot {
+  width: 8px;
+  height: 8px;
+  background: var(--chip-dot);
+  border-radius: 999px;
+  box-shadow: 0 0 8px rgba(16,185,129,.8);
+  animation: selene-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes selene-pulse {
+  0%   { transform: scale(1);   opacity: 1;    }
+  50%  { transform: scale(1.8); opacity: 0.28; }
+  100% { transform: scale(1);   opacity: 1;    }
+}
+
+/* =============== Utility wrappers =============== */
+
+.wrapper {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Secondary menu / highlighted / breadcrumb wrappers inherit .wrapper in template */
+.secondary-menu,
+.highlighted,
+.breadcrumb { padding-top: .75rem; padding-bottom: .25rem; }
+
+/* =============== Main Layout =============== */
+
+.page-shell {
+  padding: 2rem 1.25rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr 260px;
+  gap: var(--gap);
+}
+
+/* If only one sidebar is present, the template will still render the grid gracefully. */
+.sidebar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  color: var(--text-muted);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+/* Main content card */
+.main-content {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.4rem 1.8rem;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.35);
+}
+
+/* Help/messages area inside main */
+.help { margin-bottom: 1rem; }
+
+/* Default front page text styling */
+.main-content h1.page-title,
+.main-content h1,
+.main-content h2 {
+  color: #eaf2ff;
+  text-shadow: 0 0 6px rgba(34,211,238,0.15);
+}
+
+/* Links inside content cards */
+.main-content a {
+  color: var(--link);
+}
+.main-content a:hover {
+  color: var(--link-hover);
+  text-shadow: var(--glow);
+}
+
+/* =============== Footer =============== */
+
+.site-footer {
+  margin-top: 1.25rem;
+  padding: 2rem 1.25rem 3rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* =============== Forms / Messages (optional polish) =============== */
+
+input, select, textarea {
+  background: #0c121a;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: var(--text);
+  border-radius: 10px;
+  padding: .55rem .7rem;
+  outline: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: rgba(34, 211, 238, 0.5);
+  box-shadow: var(--glow);
+}
+
+button, .button, .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  background: linear-gradient(180deg, rgba(34,211,238,0.18), rgba(34,211,238,0.10));
+  color: #def7ff;
+  border: 1px solid rgba(34,211,238,0.35);
+  padding: .55rem .9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform .05s ease, box-shadow .15s ease, border-color .15s ease;
+}
+button:hover, .button:hover, .btn:hover {
+  border-color: rgba(34,211,238,0.6);
+  box-shadow: var(--glow);
+}
+button:active, .button:active, .btn:active {
+  transform: translateY(1px);
+}
+
+/* Status messages (if placed in highlighted/messages regions) */
+.messages,
+.system-messages {
+  background: #0f172a;
+  border: 1px solid rgba(34,211,238,0.25);
+  color: #dbeafe;
+  border-radius: 12px;
+  padding: .85rem 1rem;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+
+/* =============== Responsive =============== */
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: 1fr 260px; /* collapse to one sidebar on the right */
+  }
+  .sidebar-first { order: 2; }
+  .main-content   { order: 1; }
+  .sidebar-second { order: 3; }
+}
+
+@media (max-width: 860px) {
+  .site-branding img { height: 76px; }
+  .primary-menu ul.menu { gap: .35rem; }
+  .primary-menu ul.menu > li > a { padding: .4rem .7rem; }
+}
+
+@media (max-width: 720px) {
+  .layout {
+    display: block;
+  }
+  .sidebar { margin-bottom: 1rem; }
+  .site-header { flex-wrap: wrap; row-gap: .75rem; }
+  .primary-menu { order: 3; width: 100%; }
+  .primary-menu ul.menu { flex-wrap: wrap; }
+  .selene-status { order: 2; margin-left: 0; }
+}

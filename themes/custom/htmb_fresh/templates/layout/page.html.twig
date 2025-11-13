@@ -1,0 +1,95 @@
+{#
+  HTMB Fresh - Header Layout Version (correct path: templates/layout/page.html.twig)
+  - Left: Branding block (logo)
+  - Center: Title + Tagline
+  - Right: Primary menu + Selene chip
+  - Full region map below
+#}
+
+<!-- HTMB header template ACTIVE -->
+
+<header id="htmb-header" class="site-header">
+  <div class="header-inner wrapper">
+
+    {# Left: site branding/logo (place Site Branding block in Header region) #}
+    <div class="header-left">
+      {% if page.header %}
+        {{ page.header }}
+      {% endif %}
+    </div>
+
+    {# Center: title + tagline (static text for now) #}
+    <div class="header-center">
+      <h1 class="site-title">Hey, That’s My Bot</h1>
+      <span class="site-tagline">Reflected Intelligence</span>
+    </div>
+
+    {# Right: primary menu + Selene indicator #}
+    <div class="header-right">
+      {% if page.primary_menu %}
+        <nav class="primary-menu">
+          {{ page.primary_menu }}
+        </nav>
+      {% endif %}
+      <div class="selene-status">
+        <span class="selene-status__dot"></span>
+        Selene
+      </div>
+    </div>
+
+  </div>
+</header>
+
+{% if page.secondary_menu %}
+  <div class="secondary-menu wrapper">
+    {{ page.secondary_menu }}
+  </div>
+{% endif %}
+
+{% if page.highlighted %}
+  <div class="highlighted wrapper">
+    {{ page.highlighted }}
+  </div>
+{% endif %}
+
+{% if page.breadcrumb %}
+  <div class="breadcrumb wrapper">
+    {{ page.breadcrumb }}
+  </div>
+{% endif %}
+
+<main id="htmb-main" class="page-shell wrapper">
+  <div class="layout">
+
+    {% if page.sidebar_first %}
+      <aside class="sidebar sidebar-first">
+        {{ page.sidebar_first }}
+      </aside>
+    {% endif %}
+
+    <section class="main-content">
+      {% if page.help %}
+        <div class="help">
+          {{ page.help }}
+        </div>
+      {% endif %}
+
+      {% if page.content %}
+        {{ page.content }}
+      {% endif %}
+    </section>
+
+    {% if page.sidebar_second %}
+      <aside class="sidebar sidebar-second">
+        {{ page.sidebar_second }}
+      </aside>
+    {% endif %}
+
+  </div>
+</main>
+
+{% if page.footer %}
+  <footer id="htmb-footer" class="site-footer wrapper">
+    {{ page.footer }}
+  </footer>
+{% endif %}

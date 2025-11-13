@@ -1,0 +1,14 @@
+name: 'Solo Subtheme (HTMB)'
+type: theme
+description: 'Stable Solo-based sub-theme for HTMB. No sidebars. Dark/neon header.'
+core_version_requirement: ^10 || ^11
+base theme: solo
+libraries:
+  - solo_subtheme/global
+
+# Only the regions we’ll use so Drupal won’t disable blocks.
+regions:
+  header: 'Header'
+  primary_menu: 'Primary menu'
+  content: 'Content'
+  footer: 'Footer'

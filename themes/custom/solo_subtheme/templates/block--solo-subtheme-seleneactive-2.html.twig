@@ -1,0 +1,25 @@
+{#
+  Custom template for the "Selene Active" block.
+
+  Based on the markup we see in the HTML:
+  <section id="block-solo-subtheme-seleneactive-2" ...>
+    <div class="field field--name-body ...">
+      <p><span class="selene-pill is-offline">Selene Offline</span></p>
+    </div>
+  </section>
+#}
+
+{% set is_selene_online = selene_is_online ?? false %}
+
+<section{{ attributes.addClass('contextual-region', 'solo-clear', 'solo-block') }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+
+  <div class="field field--name-body field--type-text-with-summary field--label-hidden field__item">
+    <p>
+      <span class="selene-pill {{ is_selene_online ? 'is-online' : 'is-offline' }}">
+        {{ is_selene_online ? 'Selene Online' : 'Selene Offline' }}
+      </span>
+    </p>
+  </div>
+</section>
