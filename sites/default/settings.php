@@ -860,3 +860,5 @@ $databases['default']['default'] = array (
   'autoload' => 'core/modules/mysql/src/Driver/Database/mysql/',
 );
 $settings['config_sync_directory'] = 'sites/default/files/config_EX0gneBkf3Qb7LG-1rZQWssbBINBwmmI9CFIIXxgHtYp8Y8S7T1oe6530I4WhDzmFbu7KjiS7w/sync';
+
+$config['system.logging']['error_level'] = 'verbose';

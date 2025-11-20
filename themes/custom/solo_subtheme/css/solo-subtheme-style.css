@@ -99,3 +99,25 @@ button:not(li.nav__menu-item button):hover {
 }
 https://www.drupal.org/docs/extending-drupal/themes/contributed-themes/solo/instructions-for-developers-on-using-colors-in-solo-theme
 */
+/* HTMB global spine – keep it simple for now */
+
+/* Outer wrapper (Solo usually outputs .page-wrapper or similar) */
+.page-wrapper {
+    background: #000; /* if you want full-page dark */
+}
+/* Main content shell */
+.main-container,
+.layout-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* Make sure it still works on smaller screens */
+@media (max-width: 1280px) {
+    .main-container,
+    .layout-container {
+        max-width: 100%;
+        padding: 0 1rem;
+    }
+}

@@ -3,32 +3,37 @@
  * Blade Runner x Neuromancer: “The Reflection Lives”
  *************************************************/
 
+/* ================================================
+ * Fonts
+ * ================================================ */
+@import url("https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@400;500;600;700&display=swap");
+
 /* ==========================
  * 1. GLOBAL THEME TOKENS
  * ========================== */
 
 :root {
-  --page-bg: radial-gradient(circle at top, #020617 0, #020617 35%, #020617 65%, #000 100%);
-  --card-bg: #020617;
-  --card-inner-bg: #020617;
-  --card-border: rgba(148, 163, 255, 0.35);
-  --card-radius: 1.5rem;
-  --card-shadow:
-    0 24px 60px rgba(15, 23, 42, 0.95),
-    0 0 30px rgba(56, 189, 248, 0.15);
+    --page-bg: radial-gradient(circle at top, #020617 0, #020617 35%, #020617 65%, #000 100%);
+    --card-bg: #020617;
+    --card-inner-bg: #020617;
+    --card-border: rgba(148, 163, 255, 0.35);
+    --card-radius: 1.5rem;
+    --card-shadow:
+            0 24px 60px rgba(15, 23, 42, 0.95),
+            0 0 30px rgba(56, 189, 248, 0.15);
 
-  --text-main: #e5e7eb;
-  --text-muted: #9ca3af;
+    --text-main: #e5e7eb;
+    --text-muted: #9ca3af;
 
-  --accent-pink: #fb7185;
-  --accent-violet: #8b5cf6;
-  --accent-cyan: #22d3ee;
+    --accent-pink: #fb7185;
+    --accent-violet: #8b5cf6;
+    --accent-cyan: #22d3ee;
 }
 
 /* Background + default text */
 body {
-  background: var(--page-bg) fixed;
-  color: var(--text-main);
+    background: var(--page-bg) fixed;
+    color: var(--text-main);
 }
 
 /* Shells stay transparent so the void shows through */
@@ -36,821 +41,1285 @@ body {
 #page-wrapper,
 #main-container,
 .region-inner.main-box-inner {
-  background: transparent;
+    background: transparent;
 }
 
 /* ==========================
- * 2. TYPOGRAPHY
+ * 2. TYPOGRAPHY (generic pages)
  * ========================== */
 
 .node--type-page .node__content {
-  color: var(--text-main);
+    color: var(--text-main);
 }
 
 .node--type-page .field--name-body,
 .node--type-page .layout {
-  font-size: 1rem;
-  line-height: 1.6;
+    font-size: 1rem;
+    line-height: 1.6;
 }
 
 .node--type-page h1,
 .node--type-page h2,
 .node--type-page h3 {
-  color: #f9fafb;
-  letter-spacing: 0.01em;
+    color: #f9fafb;
+    letter-spacing: 0.01em;
 }
 
 .node--type-page h1 {
-  font-size: 2.35rem;
-  font-weight: 800;
-  margin-bottom: 0.75rem;
+    font-size: 2.35rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
 }
 
 .node--type-page h2 {
-  font-size: 1.6rem;
-  font-weight: 700;
-  margin: 2.2rem 0 0.75rem;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 2.2rem 0 0.75rem;
 }
 
 .node--type-page p {
-  margin-bottom: 0.5rem;
-  color: var(--text-main);
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
 }
 
 .node--type-page ul {
-  margin: 0.5rem 0 0.75rem 1.25rem;
+    margin: 0.5rem 0 0.75rem 1.25rem;
 }
 
-/* Bullets */
 .node--type-page ul li {
-  position: relative;
-  margin-bottom: 0.25rem;
-  color: var(--text-main);
+    position: relative;
+    margin-bottom: 0.25rem;
+    color: var(--text-main);
 }
 
 /* ==========================
- * 3. CONTENT CARDS
+ * 3. CONTENT CARDS (generic pages)
  * ========================== */
 
-/* Hero: first two-column section */
 .node--type-page .layout--twocol-section {
-  background: var(--card-bg);
-  border-radius: var(--card-radius);
-  border: 1px solid var(--card-border);
-  box-shadow: var(--card-shadow);
-  padding: 2.25rem 2.5rem;
-  margin: 1.75rem auto 2.5rem;
+    background: var(--card-bg);
+    border-radius: var(--card-radius);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    padding: 2.25rem 2.5rem;
+    margin: 1.75rem auto 2.5rem;
 }
 
-/* Kill nested “card inside card” feel */
 .node--type-page .layout--twocol-section .layout__region > .block {
-  background: none;
-  border: 0;
-  box-shadow: none;
-  padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
 }
 
-/* Column spacing + divider */
 .node--type-page .layout--twocol-section .layout__region {
-  padding-inline: 1.5rem;
+    padding-inline: 1.5rem;
 }
 
 .node--type-page .layout--twocol-section .layout__region:nth-child(1) {
-  border-right: 1px solid rgba(148, 163, 255, 0.32);
+    border-right: 1px solid rgba(148, 163, 255, 0.32);
 }
 
-/* Mobile: divider becomes horizontal */
 @media (max-width: 992px) {
-  .node--type-page .layout--twocol-section {
-    padding: 1.75rem 1.25rem;
-  }
+    .node--type-page .layout--twocol-section {
+        padding: 1.75rem 1.25rem;
+    }
 
-  .node--type-page .layout--twocol-section .layout__region {
-    padding-inline: 0;
-    margin-bottom: 1.5rem;
-  }
+    .node--type-page .layout--twocol-section .layout__region {
+        padding-inline: 0;
+        margin-bottom: 1.5rem;
+    }
 
-  .node--type-page .layout--twocol-section .layout__region:nth-child(1) {
-    border-right: none;
-    border-bottom: 1px solid rgba(148, 163, 255, 0.24);
-    padding-bottom: 1.5rem;
-  }
+    .node--type-page .layout--twocol-section .layout__region:nth-child(1) {
+        border-right: none;
+        border-bottom: 1px solid rgba(148, 163, 255, 0.24);
+        padding-bottom: 1.5rem;
+    }
 
-  .node--type-page .layout--twocol-section .layout__region:last-child {
-    margin-bottom: 0;
-  }
+    .node--type-page .layout--twocol-section .layout__region:last-child {
+        margin-bottom: 0;
+    }
 }
 
-/* Follow-up one-column sections */
+/* Follow-up one-column cards */
 .node--type-page .layout--onecol .layout__region {
-  background: var(--card-inner-bg);
-  border-radius: var(--card-radius);
-  border: 1px solid rgba(148, 163, 255, 0.25);
-  box-shadow:
-    0 18px 40px rgba(15, 23, 42, 0.9),
-    0 0 24px rgba(56, 189, 248, 0.12);
-  padding: 2rem 2.25rem;
-  margin: 0 auto 2rem;
+    background: var(--card-inner-bg);
+    border-radius: var(--card-radius);
+    border: 1px solid rgba(148, 163, 255, 0.25);
+    box-shadow:
+            0 18px 40px rgba(15, 23, 42, 0.9),
+            0 0 24px rgba(56, 189, 248, 0.12);
+    padding: 2rem 2.25rem;
+    margin: 0 auto 2rem;
 }
 
-/* Remove nested block chrome */
 .node--type-page .layout--onecol .layout__region > .block {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
 }
 
 /* ==========================
- * 4. INLINE SELENE CHIP
+ * 4. INLINE SELENE CHIP (in-body)
  * ========================== */
 
 .selene-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.32rem 0.95rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  border: 1px solid rgba(248, 113, 113, 0.7);
-  color: #fecaca;
-  background:
-    radial-gradient(circle at 0% 0%, rgba(248, 113, 113, 0.25), transparent 55%),
-    radial-gradient(circle at 100% 100%, rgba(251, 113, 133, 0.3), transparent 60%),
-    rgba(15, 23, 42, 0.95);
-  box-shadow:
-    0 0 18px rgba(248, 113, 113, 0.45),
-    0 14px 30px rgba(15, 23, 42, 0.9);
-  white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.32rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    border: 1px solid rgba(248, 113, 113, 0.7);
+    color: #fecaca;
+    background:
+            radial-gradient(circle at 0% 0%, rgba(248, 113, 113, 0.25), transparent 55%),
+            radial-gradient(circle at 100% 100%, rgba(251, 113, 133, 0.3), transparent 60%),
+            rgba(15, 23, 42, 0.95);
+    box-shadow:
+            0 0 18px rgba(248, 113, 113, 0.45),
+            0 14px 30px rgba(15, 23, 42, 0.9);
+    white-space: nowrap;
 }
 
 .selene-pill::before {
-  content: "";
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 999px;
-  background: radial-gradient(circle, #f97373 0, #b91c1c 60%);
-  box-shadow: 0 0 10px rgba(248, 113, 113, 0.9);
-}
-
-.selene-pill.is-offline {
-  color: #fecaca;
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: radial-gradient(circle, #f97373 0, #b91c1c 60%);
+    box-shadow: 0 0 10px rgba(248, 113, 113, 0.9);
 }
 
 /* ==========================
- * 5. HEADER – WRAPPER + NEURAL SPINE
+ * 5. GLOBAL WIDTH / STRUCTURE
  * ========================== */
 
+.page-wrapper {
+    max-width: none;
+}
+
+.header-inner,
+.primary-menu-inner,
+.main-container-inner,
+.copyright-inner {
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+@media (max-width: 1280px) {
+    .header-inner,
+    .primary-menu-inner,
+    .main-container-inner,
+    .copyright-inner {
+        max-width: 100%;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+/* Header padding under Drupal admin toolbar */
 #header {
-  position: relative;
-  z-index: 5;
-  padding-top: 2rem;
-  padding-bottom: 0.75rem;
-  background: transparent;
-}
-
-#header-inner {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 6rem;
-  padding: 1.5rem 1.5rem 2.5rem;
-}
-
-/* Spine bar */
-#header-inner::before,
-#header-inner::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 1.4rem;
-  transform: translateX(-50%);
-  width: 60vw;
-  max-width: 800px;
-  height: 40px;
-  border-radius: 999px;
-  pointer-events: none;
-}
-
-#header-inner::before {
-  background:
-    linear-gradient(135deg, rgba(15,118,255,0.18), rgba(251,113,133,0.18)),
-    radial-gradient(circle at 15% 0%, rgba(34,211,238,0.16), transparent 60%),
-    radial-gradient(circle at 85% 100%, rgba(236,72,153,0.18), transparent 62%),
-    rgba(2, 6, 23, 0.92);
-  box-shadow:
-    0 0 0 1px rgba(37,99,235,0.35),
-    0 14px 36px rgba(3,7,18,0.9),
-    0 0 30px rgba(56,189,248,0.18);
-}
-
-#header-inner::after {
-  background-image: repeating-linear-gradient(
-    to right,
-    rgba(148,163,255,0.13) 0,
-    rgba(148,163,255,0.13) 1px,
-    transparent 1px,
-    transparent 3px
-  );
-  mix-blend-mode: soft-light;
-  opacity: 0.5;
-}
-
-/* ==========================
- * 6. LOGO + FLANKING TEXT
- * ========================== */
-
-#block-solo-subtheme-site-branding {
-  position: absolute;
-  left: 50%;
-  top: -0.2rem; /* tuned vertical center */
-  transform: translateX(-50%);
-  z-index: 6;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-#header .branding-wrapper {
-  background: none !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-}
-
-#header .branding-wrapper .site-logo-img {
-  width: 110px !important;
-  height: 110px !important;
-  border-radius: 50% !important;
-  object-fit: cover !important;
-  display: block;
-  padding: 10px;
-  background: radial-gradient(circle at 50% 10%, rgba(15,23,42,0.8), transparent 55%);
-  box-shadow:
-    inset 0 0 18px rgba(15,23,42,0.95),
-    0 0 26px rgba(34,211,238,0.9),
-    0 0 60px rgba(34,211,238,0.4);
-}
-
-/* Left: "HEY THAT'S MY BOT" */
-#block-solo-subtheme-site-branding::before {
-  content: "HEY THAT'S MY BOT";
-  position: absolute;
-  right: calc(100% + 7.5rem);
-  top: 45%;
-  transform: translateY(-50%);
-  font-size: 0.72rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: rgba(226,232,240,0.9);
-  text-shadow:
-    0 0 10px rgba(34,211,238,0.6),
-    0 0 18px rgba(15,23,42,0.9);
-}
-
-/* Right: "THE REFLECTION LIVES" */
-#block-solo-subtheme-site-branding::after {
-  content: "THE REFLECTION LIVES";
-  position: absolute;
-  left: calc(100% + 7.25rem);
-  top: 45%;
-  transform: translateY(-50%);
-  font-size: 0.72rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: rgba(167,180,255,0.95);
-  text-shadow:
-    0 0 8px rgba(129,140,248,0.6),
-    0 0 16px rgba(15,23,42,0.9);
-}
-
-/* Safety – don’t let text bleed too far */
-#block-solo-subtheme-site-branding::before,
-#block-solo-subtheme-site-branding::after {
-  max-width: 14rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* ==========================
- * 7. SELENE – FIXED STATUS PILL (TOP-LEFT)
- * ========================== */
-
-/* HTML in page.html.twig:
-   <a href="/selene/dashboard" class="selene-dock selene-status-pill">
-     <span class="selene-light" aria-hidden="true"></span>
-     <span class="selene-label">Selene Online</span>
-   </a>
-*/
-
-.selene-dock.selene-status-pill {
-  position: fixed;
-  top: 130px;                 /* tweak to line up with your View/Edit bar */
-  left: 1.5rem;
-
-  display: inline-flex !important;
-  width: auto !important;
-  max-width: none !important;
-  margin: 0 !important;
-
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.25rem 0.9rem;
-  border-radius: 999px;
-
-  font-size: 0.78rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  text-decoration: none;
-
-  background:
-    radial-gradient(circle at 0% 0%, rgba(248,113,113,0.25), transparent 55%),
-    radial-gradient(circle at 100% 100%, rgba(251,113,133,0.3), transparent 60%),
-    rgba(15,23,42,0.96);
-  border: 1px solid rgba(248,113,113,0.65);
-  color: #fecaca;
-
-  box-shadow:
-    0 0 10px rgba(248,113,113,0.45),
-    0 8px 20px rgba(15,23,42,0.8);
-
-  z-index: 20; /* above content, below toolbar/spine */
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.25s ease,
-    background 0.25s ease;
-}
-
-.selene-dock.selene-status-pill:hover {
-  transform: translateY(-1px);
-  box-shadow:
-    0 0 14px rgba(248,113,113,0.7),
-    0 10px 24px rgba(15,23,42,0.9);
-}
-
-/* Status light */
-.selene-dock .selene-light {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #4b5563;
-  border: 1px solid rgba(248,113,113,0.7);
-  box-shadow: 0 0 3px rgba(248,113,113,0.6);
-}
-
-/* Optional: online / offline if JS toggles classes */
-.selene-dock.selene-status-pill.selene-online .selene-light {
-  background: #22e0a8;
-  box-shadow:
-    0 0 6px #22e0a8,
-    0 0 12px rgba(34,224,168,0.5);
-}
-
-.selene-dock.selene-status-pill.selene-offline .selene-light {
-  background: #4b5563;
-  box-shadow:
-    0 0 3px rgba(148,163,184,0.6);
-}
-
-/* Label */
-.selene-dock .selene-label {
-  writing-mode: horizontal-tb !important;
-  text-orientation: mixed !important;
-  white-space: nowrap;
-  color: #fecaca;
-  text-shadow: 0 0 6px rgba(248,113,113,0.5);
-  font-family: "Rajdhani","Exo 2","Orbitron",sans-serif;
-}
-
-@media (max-width: 768px) {
-  .selene-dock.selene-status-pill {
-    top: 100px;
-    left: 0.75rem;
-    font-size: 0.7rem;
-    padding: 0.2rem 0.7rem;
-  }
-}
-
-/* ==========================
- * 8. MAIN NAV – [ home ]  [ blog ] style
- * ========================== */
-
-/* Don’t let theme hide or restyle the region */
-.region-primary-menu,
-.region-navigation,
-#primary-menu,
-#primary-menu-inner {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-
-/* Make sure region itself is visible */
-.region-primary-menu,
-.region-navigation {
-  display: block;
-  padding-top: 0.75rem;
-}
-
-/* Target Drupal main menu in as many ways as possible */
-.region-primary-menu .menu--main,
-.region-navigation .menu--main,
-#primary-menu-inner .menu--main,
-.region-primary-menu ul.menu.menu--main,
-.region-navigation ul.menu.menu--main {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 0.25rem 1rem 0.75rem;
-  margin: 0;
-  list-style: none;
-}
-
-/* Fallback: any top-level menu in the primary region */
-.region-primary-menu ul.menu,
-.region-navigation ul.menu {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 0.25rem 1rem 0.75rem;
-  margin: 0;
-  list-style: none;
-}
-
-/* List items – no pills, no default bullets */
-.region-primary-menu .menu-item,
-.region-navigation .menu-item {
-  margin: 0;
-  padding: 0;
-  background: transparent !important;
-  border: 0 !important;
-}
-
-/* Core link style: this should hit main menu links no matter what */
-.region-primary-menu .menu-item > a,
-.region-navigation .menu-item > a,
-.menu--main > .menu-item > a {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 0.15rem 0.45rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-
-  /* match your example exactly: [ home ] */
-  text-transform: none;
-  letter-spacing: 0.08em;
-
-  color: rgba(190, 242, 100, 0.9);        /* soft neon green-ish */
-  text-decoration: none;
-  background: none !important;
-  border: 0 !important;
-  box-shadow: none !important;
-
-  transition:
-    color 160ms ease-out,
-    text-shadow 160ms ease-out,
-    transform 120ms ease-out;
-}
-
-/* Brackets: [ home ] [ blog ] */
-.region-primary-menu .menu-item > a::before,
-.region-navigation .menu-item > a::before,
-.menu--main > .menu-item > a::before {
-  content: "[" !important;
-  margin-right: 0.35rem;
-  color: rgba(163, 230, 53, 0.95);
-  text-shadow: 0 0 8px rgba(190, 242, 100, 0.45);
-}
-
-.region-primary-menu .menu-item > a::after,
-.region-navigation .menu-item > a::after,
-.menu--main > .menu-item > a::after {
-  content: "]" !important;
-  margin-left: 0.35rem;
-  color: rgba(190, 242, 100, 0.95);
-  text-shadow: 0 0 8px rgba(190, 242, 100, 0.45);
-}
-
-/* Optional underline filament if label wrapped in span */
-.region-primary-menu .menu-item > a span,
-.region-navigation .menu-item > a span,
-.menu--main > .menu-item > a span {
-  position: relative;
-}
-
-.region-primary-menu .menu-item > a span::after,
-.region-navigation .menu-item > a span::after,
-.menu--main > .menu-item > a span::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -0.18rem;
-  height: 1px;
-  background: linear-gradient(
-    to right,
-    transparent,
-    rgba(190, 242, 100, 0.9),
-    rgba(190, 242, 100, 0.9),
-    transparent
-  );
-  opacity: 0;
-  transform: scaleX(0.3);
-  transform-origin: center;
-  transition:
-    opacity 140ms ease-out,
-    transform 140ms ease-out;
-}
-
-/* Hover / active states */
-.region-primary-menu .menu-item > a:hover,
-.region-navigation .menu-item > a:hover,
-.menu--main > .menu-item > a:hover,
-.region-primary-menu .menu-item.is-active > a,
-.region-navigation .menu-item.is-active > a,
-.menu--main > .menu-item.is-active > a,
-.region-primary-menu .menu-item--active-trail > a,
-.region-navigation .menu-item--active-trail > a,
-.menu--main > .menu-item.menu-item--active-trail > a {
-  color: #e5e7eb;
-  text-shadow:
-    0 0 10px rgba(190, 242, 100, 0.8),
-    0 0 16px rgba(190, 242, 100, 0.7);
-  transform: translateY(-1px);
-}
-
-.region-primary-menu .menu-item > a:hover span::after,
-.region-navigation .menu-item > a:hover span::after,
-.menu--main > .menu-item > a:hover span::after,
-.region-primary-menu .menu-item.is-active > a span::after,
-.region-navigation .menu-item.is-active > a span::after,
-.menu--main > .menu-item.is-active > a span::after {
-  opacity: 1;
-  transform: scaleX(1);
-}
-
-/* Mobile: allow wrapping */
-@media (max-width: 768px) {
-  .region-primary-menu .menu--main,
-  .region-navigation .menu--main,
-  .region-primary-menu ul.menu,
-  .region-navigation ul.menu {
-    flex-wrap: wrap;
-    row-gap: 0.35rem;
-  }
-
-  .region-primary-menu .menu-item > a,
-  .region-navigation .menu-item > a,
-  .menu--main > .menu-item > a {
-    margin: 0.1rem 0.3rem;
-  }
-}
-
-
-#copyright {
-  background: transparent;
-  color: var(--text-muted);
-  text-align: center;
-  padding: 2rem 0 3rem;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-}
-
-#copyright a {
-  color: rgba(56, 189, 248, 0.85);
-}
-
-#copyright a:hover {
-  color: rgba(236, 72, 153, 0.9);
-}
-
-/* ==========================
- * 11. RESPONSIVE TWEAKS
- * ========================== */
-
-@media (max-width: 768px) {
-  #header-inner {
-    padding-top: 1.5rem;
-    padding-bottom: 2rem;
-  }
-
-  #header-inner::before,
-  #header-inner::after {
-    height: 32px;
-    width: 80vw;
-  }
-
-  #block-solo-subtheme-site-branding::before,
-  #block-solo-subtheme-site-branding::after {
-    font-size: 0.62rem;
-    letter-spacing: 0.2em;
-  }
-}
-
-/* ==========================
- * 12. CLEANUP – SEARCH / BREADCRUMBS
- * ========================== */
-
-/* Hide Drupal’s search in this header */
-#block-solo-subtheme-search,
-#search-block-form,
-.region-search {
-  display: none !important;
-}
-
-/* Make sure the primary menu wrapper itself is transparent */
-#primary-menu {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-}
-
-/* Hide Drupal breadcrumbs / breadcrumb region if present */
-#breadcrumb,
-.region-breadcrumb {
-  display: none !important;
-}
-/* ==========================
- * 13. MAIN NAV – FORCE [ home ] [ blog ] STYLE
- * Targets Solo's actual markup from #block-solo-subtheme-main-menu
- * ========================== */
-
-/* Strip any pill/background Solo puts on the nav shell */
-body #primary-menu,
-body #primary-menu-inner,
-body #primary-menu #primary-menu-inner #block-solo-subtheme-main-menu,
-body #primary-menu #primary-menu-inner #block-solo-subtheme-main-menu .solo-menu {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-
-/* Make sure the primary menu region actually has a bit of space */
-body #primary-menu {
-  padding-top: 0.4rem;
-}
-
-/* DESKTOP NAV: lay out items in a centered row */
-@media (min-width: 768px) {
-  body #primary-menu #primary-menu-inner
-  #block-solo-subtheme-main-menu
-  .navigation__menubar-main {
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    gap: 1.75rem !important;
-    padding: 0.25rem 1rem 0.75rem !important;
-    margin: 0 !important;
-    list-style: none !important;
-    background: transparent !important;
-    border: 0 !important;
-    box-shadow: none !important;
-  }
-
-  /* Remove Solo's button/pill look from <li> */
-  body #primary-menu #primary-menu-inner
-  #block-solo-subtheme-main-menu
-  .navigation__menubar-main > li {
-    margin: 0 !important;
-    padding: 0 !important;
-    background: transparent !important;
-    border: 0 !important;
-    box-shadow: none !important;
-  }
-
-  /* Core nav link: this is what becomes [ Home ] */
-  body #primary-menu #primary-menu-inner
-  #block-solo-subtheme-main-menu
-  .navigation__menubar-main > li > a.nav__menu-link-main {
     position: relative;
-    display: inline-flex !important;
+    z-index: 5;
+    padding-top: 72px;
+    padding-bottom: 0.75rem;
+    background: transparent;
+}
+
+/* ==========================
+ * 6. NEON HEADER RAIL + ORB
+ * ========================== */
+
+.htmb-header-shell {
+    max-width: 1280px;
+    margin: 40px auto 24px;
+    padding: 0 32px;
+    position: relative;
+}
+
+.htmb-header-rail {
+    position: relative;
+    margin: 0 auto;
+    width: min(82vw, 1220px);
+    height: 54px;
+    border-radius: 27px;
+    overflow: visible;
+
+    border: 0.65px solid rgba(56, 189, 248, 0.65);
+    box-shadow:
+            0 0 6px rgba(56, 189, 248, 0.45),
+            0 0 14px rgba(56, 189, 248, 0.25),
+            0 0 30px rgba(15, 23, 42, 0.85);
+
+    background: transparent;
+    backdrop-filter: blur(5px);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.htmb-header-rail::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: inherit;
+    background:
+            repeating-linear-gradient(
+                    90deg,
+                    rgba(255,255,255,0.025) 0px,
+                    rgba(255,255,255,0.025) 1px,
+                    transparent 1px,
+                    transparent 5px
+            ),
+            linear-gradient(
+                    90deg,
+                    rgba(56,189,248,0.22) 0%,
+                    rgba(56,189,248,0.18) 42%,
+                    rgba(244,63,94,0.16) 58%,
+                    rgba(244,63,94,0.18) 100%
+            );
+    background-blend-mode: screen, normal;
+    opacity: 0.70;
+}
+
+.htmb-header-rail::after {
+    content: "";
+    position: absolute;
+    inset: -22px;
+    border-radius: inherit;
+    background:
+            radial-gradient(circle at 20% 50%, rgba(56,189,248,0.33), transparent 75%),
+            radial-gradient(circle at 50% 50%, rgba(56,189,248,0.15), transparent 80%),
+            radial-gradient(circle at 85% 50%, rgba(244,63,94,0.12), transparent 80%);
+    filter: blur(20px);
+    opacity: 0.55;
+    z-index: -1;
+}
+
+.htmb-header-side {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding-inline: 4.5rem;
+}
+
+.htmb-header-side--left {
+    border-radius: 27px 0 0 27px;
+}
+
+.htmb-header-side--right {
+    border-radius: 0 27px 27px 0;
+}
+
+.htmb-header-title {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    color: #f9fafb;
+    white-space: nowrap;
+    text-align: center;
+    text-shadow:
+            0 0 8px rgba(15, 23, 42, 0.9),
+            0 0 14px rgba(15, 23, 42, 0.8);
+}
+
+/* ORB */
+
+.htmb-header-orb {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -55%);
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    overflow: visible;
+
+    background:
+            radial-gradient(circle at 30% 20%, rgba(255,255,255,0.18), transparent 35%),
+            radial-gradient(circle at 50% 40%, #020617 0%, #000 80%);
+    box-shadow: 0 0 0 rgba(0,0,0,0);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+
+    animation: htmb-orb-pulse 7s ease-in-out infinite;
+}
+
+.htmb-header-orb::after {
+    content: "";
+    position: absolute;
+    inset: -26%;
+    border-radius: inherit;
+    background: radial-gradient(circle, rgba(34,211,238,0.95) 0, rgba(34,211,238,0) 60%);
+    filter: blur(10px);
+    z-index: -1;
+}
+
+.htmb-header-logo-link {
+    display: block;
+    width: 82%;
+    height: 82%;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow:
+            0 0 14px rgba(56, 189, 248, 0.9),
+            inset 0 0 10px rgba(15, 23, 42, 0.95);
+    background: #000;
+}
+
+.htmb-header-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 900px) {
+    .htmb-header-shell {
+        margin-top: 32px;
+        padding: 0 16px;
+    }
+
+    .htmb-header-rail {
+        width: 100%;
+        height: 48px;
+    }
+
+    .htmb-header-side {
+        padding-inline: 3.25rem;
+    }
+
+    .htmb-header-orb {
+        width: 135px;
+        height: 135px;
+        transform: translate(-50%, -55%);
+    }
+
+    .htmb-header-logo-link {
+        width: 84%;
+        height: 84%;
+    }
+
+    .htmb-header-title {
+        font-size: 0.64rem;
+        letter-spacing: 0.26em;
+    }
+}
+
+/* ==========================
+ * 7. SELENE SIDE TAB + PANEL
+ * ========================== */
+
+/* Right-pinned vertical tab */
+.selene-dock.selene-status-pill {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    z-index: 700;
+
+    display: flex !important;
     align-items: center;
     justify-content: center;
 
-    padding: 0.15rem 0.45rem !important;
-    font-size: 0.8rem !important;
-    font-weight: 500;
-    text-transform: none !important;
-    letter-spacing: 0.20em !important;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
 
-    color: rgba(190, 242, 100, 0.9) !important; /* neon-ish green */
-    text-decoration: none !important;
-    background: none !important;
-    border: 0 !important;
-    box-shadow: none !important;
+    width: 40px;
+    height: 140px;
+    padding: 0.5rem 0.35rem;
+    border-radius: 12px 0 0 12px;
 
-    transition:
-      color 160ms ease-out,
-      text-shadow 160ms ease-out,
-      transform 120ms ease-out;
-  }
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    text-decoration: none;
 
-  /* Add [ and ] around the label */
-  body #primary-menu #primary-menu-inner
-  #block-solo-subtheme-main-menu
-  .navigation__menubar-main > li > a.nav__menu-link-main::before {
-    content: "[" !important;
-    margin-right: 0.35rem;
-    color: rgba(163, 230, 53, 0.95);
-    text-shadow: 0 0 8px rgba(190, 242, 100, 0.45);
-  }
+    border: 1px solid rgba(236, 72, 153, 0.75);
+    color: #fee2e2;
 
-  body #primary-menu #primary-menu-inner
-  #block-solo-subtheme-main-menu
-  .navigation__menubar-main > li > a.nav__menu-link-main::after {
-    content: "]" !important;
-    margin-left: 0.35rem;
-    color: rgba(190, 242, 100, 0.95);
-    text-shadow: 0 0 8px rgba(190, 242, 100, 0.45);
-  }
+    background:
+            radial-gradient(circle at 0% 0%, rgba(248,113,113,0.35), transparent 55%),
+            linear-gradient(to bottom, rgba(236,72,153,0.45), rgba(190,24,93,0.7));
+    backdrop-filter: blur(6px);
 
-  /* If Solo wraps the text in <span class="menu__url-title">, add a filament underline */
-  body #primary-menu #primary-menu-inner
-  #block-solo-subtheme-main-menu
-  .navigation__menubar-main > li > a.nav__menu-link-main .menu__url-title {
-    position: relative;
-  }
+    box-shadow:
+            0 0 10px rgba(248, 113, 113, 0.7),
+            0 12px 30px rgba(15, 23, 42, 0.9);
 
-  body #primary-menu #primary-menu-inner
-  #block-solo-subtheme-main-menu
-  .navigation__menubar-main > li > a.nav__menu-link-main .menu__url-title::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -0.18rem;
-    height: 1px;
-    background: linear-gradient(
-      to right,
-      transparent,
-      rgba(190, 242, 100, 0.9),
-      rgba(190, 242, 100, 0.9),
-      transparent
-    );
-    opacity: 0;
-    transform: scaleX(0.3);
-    transform-origin: center;
-    transition:
-      opacity 140ms ease-out,
-      transform 140ms ease-out;
-  }
-
-  /* Hover / active: brighter text + filament on */
-  body #primary-menu #primary-menu-inner
-  #block-solo-subtheme-main-menu
-  .navigation__menubar-main > li > a.nav__menu-link-main:hover,
-  body #primary-menu #primary-menu-inner
-  #block-solo-subtheme-main-menu
-  .navigation__menubar-main > li.is-active > a.nav__menu-link-main,
-  body #primary-menu #primary-menu-inner
-  #block-solo-subtheme-main-menu
-  .navigation__menubar-main > li.menu-item--active-trail > a.nav__menu-link-main {
-    color: #e5e7eb !important;
-    text-shadow:
-      0 0 10px rgba(190, 242, 100, 0.8),
-      0 0 16px rgba(190, 242, 100, 0.7);
-    transform: translateY(-1px);
-  }
-
-  body #primary-menu #primary-menu-inner
-  #block-solo-subtheme-main-menu
-  .navigation__menubar-main > li > a.nav__menu-link-main:hover .menu__url-title::after,
-  body #primary-menu #primary-menu-inner
-  #block-solo-subtheme-main-menu
-  .navigation__menubar-main > li.is-active > a.nav__menu-link-main .menu__url-title::after,
-  body #primary-menu #primary-menu-inner
-  #block-solo-subtheme-main-menu
-  .navigation__menubar-main > li.menu-item--active-trail > a.nav__menu-link-main .menu__url-title::after {
-    opacity: 1;
-    transform: scaleX(1);
-  }
+    cursor: pointer;
 }
 
-/* MOBILE: let Solo keep its hamburger, just soften spacing & allow wrap */
-@media (max-width: 767.98px) {
-  body #primary-menu #primary-menu-inner
-  #block-solo-subtheme-main-menu
-  .navigation__menubar-main {
-    flex-wrap: wrap;
-    row-gap: 0.35rem;
-    justify-content: center;
-  }
+/* label text */
+.selene-dock .selene-label {
+    font-family: "Rajdhani", "Exo 2", "Orbitron", sans-serif;
+    text-align: center;
+    white-space: nowrap;
+    text-shadow: 0 0 6px rgba(248, 113, 113, 0.6);
+}
 
-  body #primary-menu #primary-menu-inner
-  #block-solo-subtheme-main-menu
-  .navigation__menubar-main > li > a.nav__menu-link-main {
-    margin: 0.1rem 0.3rem;
-  }
+/* status light */
+.selene-dock .selene-light {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #1f2933;
+    border: 1px solid rgba(148, 27, 64, 0.9);
+    box-shadow: 0 0 4px rgba(148, 27, 64, 0.8);
+}
+
+/* Online state – BLUE tab + green light */
+.selene-dock.selene-online {
+    border-color: rgba(56, 189, 248, 0.85);
+    color: #e0f2fe;
+    background:
+            radial-gradient(circle at 0% 0%, rgba(56,189,248,0.45), transparent 55%),
+            linear-gradient(to bottom, rgba(37,99,235,0.55), rgba(15,118,210,0.8));
+    box-shadow:
+            0 0 12px rgba(56, 189, 248, 0.8),
+            0 14px 32px rgba(15, 23, 42, 0.95);
+}
+
+.selene-dock.selene-online .selene-label {
+    text-shadow: 0 0 6px rgba(56, 189, 248, 0.8);
+}
+
+.selene-dock.selene-online .selene-light {
+    background: #22e0a8;
+    border-color: rgba(34, 224, 168, 0.9);
+    box-shadow:
+            0 0 5px #22e0a8,
+            0 0 12px rgba(34, 224, 168, 0.7);
+}
+
+/* Slide-out panel */
+.selene-panel {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%) translateX(20px);
+    z-index: 650;
+
+    width: min(380px, 95vw);
+    max-height: 85vh;
+
+    padding: 1.25rem 1.25rem 1.1rem;
+    border-radius: 18px 0 0 18px;
+
+    background:
+            radial-gradient(circle at 0% 0%, rgba(56,189,248,0.16), transparent 55%),
+            radial-gradient(circle at 100% 100%, rgba(244,63,94,0.16), transparent 55%),
+            rgba(15,23,42,0.97);
+    backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(56, 189, 248, 0.6);
+
+    box-shadow:
+            0 0 30px rgba(15, 23, 42, 0.95),
+            0 0 40px rgba(56, 189, 248, 0.35);
+
+    opacity: 0;
+    pointer-events: none;
+    transition:
+            opacity 0.22s ease-out,
+            transform 0.22s ease-out;
+}
+
+.selene-panel.selene-asleep {
+    border-color: rgba(244, 63, 94, 0.7);
+    box-shadow:
+            0 0 30px rgba(15, 23, 42, 0.95),
+            0 0 36px rgba(244, 63, 94, 0.4);
+}
+
+/* Open when hash target is #selene-panel */
+#selene-panel:target {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(-50%) translateX(0);
+}
+
+/* Card that holds the tall Selene image */
+.selene-panel-card {
+    border-radius: 14px;
+    overflow: hidden;
+    background: #020617;
+    box-shadow:
+            0 0 18px rgba(56, 189, 248, 0.7),
+            0 18px 40px rgba(15, 23, 42, 0.95);
+}
+
+.selene-panel-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Close link */
+.selene-panel-close {
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    font-size: 1.1rem;
+    color: rgba(148, 163, 255, 0.85);
+    text-decoration: none;
+    text-shadow: 0 0 6px rgba(15, 23, 42, 0.9);
+    cursor: pointer;
+}
+
+.selene-panel-close:hover {
+    color: #e5e7eb;
+}
+
+/* ==========================
+ * 8. MAIN NAV – [ HOME ] STYLE
+ * ========================== */
+
+/* Strip Solo’s wrapper styling */
+#primary-menu,
+#primary-menu-inner {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+#primary-menu {
+    padding-top: 0.4rem;
+    text-align: left;
+}
+
+/* Kill any lingering transitions/animations inside nav */
+#primary-menu *,
+#primary-menu *::before,
+#primary-menu *::after {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+    text-decoration: none !important;
+}
+
+/* Desktop layout */
+@media (min-width: 992px) {
+
+    #primary-menu .navigation-primary-responsive {
+        display: flex !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        width: 100%;
+    }
+
+    #primary-menu .navigation__menubar-main {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 1.75rem !important;
+
+        padding: 0.75rem 0 1.25rem !important;
+        margin: 0 !important;
+
+        list-style: none !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+
+    #primary-menu .navigation__menubar-main > li {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        position: relative;
+    }
+
+    #primary-menu .navigation__menubar-main > li.btn-animate::before,
+    #primary-menu .navigation__menubar-main > li.btn-animate::after {
+        content: none !important;
+    }
+
+    #primary-menu .navigation__menubar-main > li > a.nav__menu-link-main {
+        display: inline-block;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 0.8rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #e5e7eb;
+        text-decoration: none !important;
+        padding: 0.15rem 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+        border-radius: 0 !important;
+        border: 0 !important;
+    }
+
+    #primary-menu .navigation__menubar-main > li > a.nav__menu-link-main .menu__url-title {
+        position: relative;
+        padding: 0;
+        color: #e5e7eb;
+    }
+
+    #primary-menu .navigation__menubar-main > li > a.nav__menu-link-main .menu__url-title::before,
+    #primary-menu .navigation__menubar-main > li > a.nav__menu-link-main .menu__url-title::after {
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: #bbf7d0;
+    }
+
+    #primary-menu .navigation__menubar-main > li > a.nav__menu-link-main .menu__url-title::before {
+        content: "[" !important;
+        margin-right: 0.35rem;
+    }
+
+    #primary-menu .navigation__menubar-main > li > a.nav__menu-link-main .menu__url-title::after {
+        content: "]" !important;
+        margin-left: 0.35rem;
+    }
+
+    #primary-menu .navigation__menubar-main > li > a.nav__menu-link-main:hover {
+        color: #f9fafb !important;
+    }
+
+    #primary-menu .navigation__menubar-main > li.is-active > a.nav__menu-link-main,
+    #primary-menu .navigation__menubar-main > li.menu-item--active-trail > a.nav__menu-link-main,
+    #primary-menu .navigation__menubar-main > li > a.nav__menu-link-main.is-active {
+        color: #a5f3fc !important;
+    }
+
+    #primary-menu .navigation__menubar-main > li.is-active > a.nav__menu-link-main .menu__url-title,
+    #primary-menu .navigation__menubar-main > li.menu-item--active-trail > a.nav__menu-link-main .menu__url-title,
+    #primary-menu .navigation__menubar-main > li > a.nav__menu-link-main.is-active .menu__url-title {
+        color: #a5f3fc;
+    }
+
+    #primary-menu .navigation__menubar-main > li.is-active > a.nav__menu-link-main .menu__url-title::before,
+    #primary-menu .navigation__menubar-main > li.is-active > a.nav__menu-link-main .menu__url-title::after,
+    #primary-menu .navigation__menubar-main > li.menu-item--active-trail > a.nav__menu-link-main .menu__url-title::before,
+    #primary-menu .navigation__menubar-main > li.menu-item--active-trail > a.nav__menu-link-main .menu__url-title::after,
+    #primary-menu .navigation__menubar-main > li > a.nav__menu-link-main.is-active .menu__url-title::before,
+    #primary-menu .navigation__menubar-main > li > a.nav__menu-link-main.is-active .menu__url-title::after {
+        color: #bef264;
+    }
+}
+
+/* Mobile nav */
+@media (max-width: 991.98px) {
+    #primary-menu .navigation__menubar-main > li > a.nav__menu-link-main {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: #e5e7eb;
+        background: transparent !important;
+        border-radius: 0 !important;
+        border: 0 !important;
+        text-decoration: none !important;
+    }
+
+    #primary-menu .navigation__menubar-main > li > a.nav__menu-link-main .menu__url-title {
+        position: relative;
+        color: #e5e7eb;
+    }
+
+    #primary-menu .navigation__menubar-main > li > a.nav__menu-link-main .menu__url-title::before,
+    #primary-menu .navigation__menubar-main > li > a.nav__menu-link-main .menu__url-title::after {
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: #bbf7d0;
+    }
+
+    #primary-menu .navigation__menubar-main > li > a.nav__menu-link-main .menu__url-title::before {
+        content: "[" !important;
+        margin-right: 0.35rem;
+    }
+
+    #primary-menu .navigation__menubar-main > li > a.nav__menu-link-main .menu__url-title::after {
+        content: "]" !important;
+        margin-left: 0.35rem;
+    }
+
+    #primary-menu .navigation__menubar-main > li.is-active > a.nav__menu-link-main,
+    #primary-menu .navigation__menubar-main > li.menu-item--active-trail > a.nav__menu-link-main,
+    #primary-menu .navigation__menubar-main > li > a.nav__menu-link-main.is-active {
+        color: #a5f3fc !important;
+    }
+
+    #primary-menu .navigation__menubar-main > li.is-active > a.nav__menu-link-main .menu__url-title,
+    #primary-menu .navigation__menubar-main > li.menu-item--active-trail > a.nav__menu-link-main .menu__url-title,
+    #primary-menu .navigation__menubar-main > li > a.nav__menu-link-main.is-active .menu__url-title {
+        color: #a5f3fc;
+    }
+
+    #primary-menu .navigation__menubar-main > li.is-active > a.nav__menu-link-main .menu__url-title::before,
+    #primary-menu .navigation__menubar-main > li.is-active > a.nav__menu-link-main .menu__url-title::after,
+    #primary-menu .navigation__menubar-main > li.menu-item--active-trail > a.nav__menu-link-main .menu__url-title::before,
+    #primary-menu .navigation__menubar-main > li.menu-item--active-trail > a.nav__menu-link-main .menu__url-title::after,
+    #primary-menu .navigation__menubar-main > li > a.nav__menu-link-main.is-active .menu__url-title::before,
+    #primary-menu .navigation__menubar-main > li > a.nav__menu-link-main.is-active .menu__url-title::after {
+        color: #bef264;
+    }
+}
+
+/* ==========================
+ * 9. COPYRIGHT
+ * ========================== */
+
+#copyright {
+    background: transparent;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 2rem 0 3rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+}
+
+#copyright a {
+    color: rgba(56, 189, 248, 0.85);
+}
+
+#copyright a:hover {
+    color: rgba(236, 72, 153, 0.9);
+}
+
+/* ==========================
+ * 10. CLEANUP
+ * ========================== */
+
+#block-solo-subtheme-search,
+#search-block-form,
+.region-search,
+#breadcrumb,
+.region-breadcrumb {
+    display: none !important;
+}
+
+/* ==========================
+ * 11. ANIMATIONS
+ * ========================== */
+
+@keyframes htmb-orb-pulse {
+    0%, 100% {
+        transform: translate(-50%, -55%) scale(1);
+    }
+    50% {
+        transform: translate(-50%, -55%) scale(1.03);
+    }
+}
+
+/*************************************************
+ * Selene Blog – Full Article (CARD VERSION)
+ *************************************************/
+
+/* 0. PAGE TYPE + BASE */
+
+.selene-blog-page {
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: rgba(229, 231, 235, 0.92);
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+.selene-blog-page h1,
+.selene-blog-page h2,
+.selene-blog-page h3,
+.selene-blog-page h4 {
+    font-family: "Audiowide", system-ui, sans-serif;
+    letter-spacing: 0.04em;
+    color: #f9fafb;
+}
+
+/* 1. OUTER LAYOUT */
+
+.selene-blog-shell {
+    display: flex;
+    justify-content: center;
+    padding: 4rem 1.5rem 6rem;
+}
+
+.selene-blog-article {
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* 2. MAIN CARD */
+
+.selene-blog-card {
+    max-width: 960px;
+    width: 100%;
+    margin: 4rem auto;
+    padding: 2.5rem 3rem 3rem;
+    border-radius: 1.75rem;
+    background: radial-gradient(circle at 50% 20%,
+    rgba(20, 32, 55, 0.9) 0%,
+    rgba(12, 18, 30, 0.98) 60%,
+    rgba(10, 15, 25, 1) 100%);
+    border: 1px solid rgba(148, 163, 255, 0.45);
+    box-shadow:
+            0 30px 70px rgba(15, 23, 42, 0.95),
+            0 0 32px rgba(56, 189, 248, 0.22);
+    overflow: hidden;
+    position: relative;
+}
+
+/* 3. HERO IMAGE */
+
+.selene-blog-featured-image {
+    margin: 0 0 2.25rem;
+    padding: 0.6rem;
+    border-radius: 1.4rem;
+    background: radial-gradient(circle at top,
+    #020617 0,
+    #020617 40%,
+    #000 100%);
+    box-shadow:
+            0 22px 48px rgba(15, 23, 42, 0.95),
+            0 0 26px rgba(15, 118, 255, 0.28);
+    overflow: hidden;
+}
+
+.selene-blog-featured-image img,
+.selene-blog-featured-image .field__item,
+.selene-blog-featured-image a {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 1.1rem;
+    object-fit: cover;
+}
+
+/* 4. HEADER BLOCK */
+
+.selene-blog-header {
+    padding: 0 0 1.75rem;
+    margin: 0;
+}
+
+/* ENTRY 001 • DATE */
+.selene-blog-kicker {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(210, 215, 225, 0.90);
+}
+
+.selene-blog-kicker-label {
+    opacity: 0.9;
+}
+
+.selene-blog-entry-number {
+    font-weight: 600;
+}
+
+.selene-blog-dot {
+    color: rgba(148, 163, 184, 0.8);
+}
+
+.selene-blog-date {
+    color: rgba(210, 215, 225, 0.90);
+}
+
+/* Cinematic title */
+
+.selene-blog-title {
+    margin: 0.7rem 0 0.2rem;
+    font-family: "Audiowide", system-ui, sans-serif;
+    font-size: clamp(2rem, 2.6vw, 2.6rem);
+    line-height: 1.15;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #f9fafb;
+}
+
+.selene-blog-title span {
+    background: linear-gradient(90deg, #38bdf8, #fb7185);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Byline */
+
+.selene-blog-byline {
+    margin-top: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.selene-blog-avatar img {
+    width: 64px;
+    height: 64px;
+    border-radius: 999px;
+    object-fit: cover;
+    box-shadow:
+            0 0 0 2px rgba(15, 23, 42, 0.9),
+            0 0 0 3px rgba(56, 189, 248, 0.7);
+}
+
+.selene-blog-byline-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.selene-blog-author-line {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+}
+
+.selene-blog-author-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: rgba(180, 195, 215, 0.9);
+}
+
+.selene-blog-author-name {
+    font-family: "Audiowide", system-ui, sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.selene-blog-author-name a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.selene-blog-author-name a:hover,
+.selene-blog-author-name a:focus {
+    text-decoration: underline;
+}
+
+.selene-blog-archive-link {
+    font-size: 0.8rem;
+    color: rgba(148, 163, 184, 0.9);
+}
+
+/* Divider line */
+
+.selene-blog-divider {
+    border: 0;
+    border-top: 1px solid rgba(51, 65, 85, 0.85);
+    margin: 1.6rem 0 1.8rem;
+}
+
+/* 5. CRUMBS + TL;DR + BODY */
+
+/* Crumbs inside the card */
+
+.selene-blog-crumbs {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 1.2rem;
+    font-size: 0.82rem;
+    color: rgba(148, 163, 184, 0.85);
+}
+
+.selene-blog-crumbs .crumb {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+.selene-blog-crumbs .crumb:hover {
+    text-decoration: underline;
+}
+
+.selene-blog-crumbs .crumb-sep {
+    opacity: 0.5;
+}
+
+/* TL;DR – CRT style, straight text, blinking cursor only */
+
+.selene-blog-precis {
+    max-width: 720px;
+    margin: 1.5rem auto 2.25rem;
+    padding: 1.5rem 1.8rem;
+    border-radius: 1rem;
+
+    background:
+            radial-gradient(circle at 10% 0%, rgba(34, 197, 94, 0.18) 0, transparent 60%),
+            radial-gradient(circle at 100% 100%, rgba(22, 163, 74, 0.20) 0, transparent 60%),
+            #020b16;
+    border: 1px solid rgba(34, 197, 94, 0.65);
+
+    box-shadow:
+            0 20px 52px rgba(15, 23, 42, 0.95),
+            0 0 26px rgba(34, 197, 94, 0.45);
+
+    font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    color: #d1fae5;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Scanline overlay */
+
+.selene-blog-precis::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+            to bottom,
+            rgba(34, 197, 94, 0.18) 0px,
+            rgba(34, 197, 94, 0.18) 1px,
+            transparent 1px,
+            transparent 3px
+    );
+    opacity: 0.35;
+    mix-blend-mode: screen;
+}
+
+/* Label */
+
+.selene-blog-precis-label {
+    display: block;
+    margin-bottom: 0.75rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.20em;
+    color: #a7f3d0;
+    opacity: 0.9;
+}
+
+/* Body text – NORMAL display, no typewriter; just cursor */
+
+.selene-blog-precis-body {
+    position: relative;
+    font-size: 0.94rem;
+    line-height: 1.7;
+    color: #c4ffdf;
+    text-shadow:
+            0 0 4px rgba(34, 197, 94, 0.75),
+            0 0 10px rgba(6, 95, 70, 0.9);
+    white-space: normal;
+}
+
+/* Blinking caret at end of text */
+
+.selene-blog-precis-body::after {
+    content: "▌";
+    display: inline-block;
+    margin-left: 0.25rem;
+    color: #bbf7d0;
+    text-shadow:
+            0 0 6px rgba(34, 197, 94, 0.95),
+            0 0 12px rgba(34, 197, 94, 0.75);
+    animation: selene-crt-caret 1.1s steps(2, start) infinite;
+}
+
+/* Voting row */
+
+.selene-blog-precis-vote {
+    margin-top: 1.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.78rem;
+    color: #86efac;
+}
+
+.selene-precis-btn {
+    border-radius: 999px;
+    padding: 0.3rem 0.9rem;
+    border: 1px solid rgba(34, 197, 94, 0.75);
+    background: rgba(2, 10, 18, 0.95);
+    color: #bbf7d0;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.1s ease;
+}
+
+.selene-precis-btn:hover {
+    background: rgba(22, 163, 74, 0.3);
+    box-shadow:
+            0 0 10px rgba(34, 197, 94, 0.75),
+            0 12px 26px rgba(15, 23, 42, 0.9);
+    transform: translateY(-1px);
+}
+
+/* Main body text */
+
+.selene-blog-body {
+    max-width: 720px;
+    margin: 0 auto 2.5rem;
+    font-size: 1.02rem;
+    line-height: 1.8;
+    color: rgba(235, 239, 245, 0.96);
+    letter-spacing: 0.01em;
+}
+
+.selene-blog-body p {
+    margin: 0 0 1.25rem;
+    color: rgba(235, 239, 245, 0.96);
+}
+
+.selene-blog-body p + p {
+    margin-top: 0.9rem;
+}
+
+.selene-blog-body em {
+    font-style: italic;
+    color: #f9fafb;
+}
+
+.selene-blog-body strong {
+    font-weight: 700;
+    color: #f9fafb;
+}
+
+/* 6. TAGS + RELATED POSTS */
+
+.selene-blog-tags-section {
+    max-width: 720px;
+    margin: 0 auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(148, 163, 255, 0.15);
+}
+
+.selene-blog-tags-header {
+    margin-bottom: 0.4rem;
+}
+
+.selene-blog-tags-label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #38bdf8;
+}
+
+/* Make tags sit side-by-side (inline chips) */
+
+.selene-blog-tags-section .field__item,
+.selene-blog-tags .field__item {
+    display: inline-block;
+    margin-right: 0.4rem;
+    margin-bottom: 0.4rem;
+}
+
+.selene-blog-tags-section .field__item a,
+.selene-blog-tags .field__item a {
+    display: inline-block;
+    padding: 2px 10px;
+    background: rgba(56, 189, 248, 0.10);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: #38bdf8;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.selene-blog-tags-section .field__item a:hover,
+.selene-blog-tags .field__item a:hover {
+    background: rgba(56, 189, 248, 0.25);
+    border-color: rgba(56, 189, 248, 0.5);
+}
+
+.selene-related-posts {
+    max-width: 720px;
+    margin: 2.25rem auto 0;
+    font-size: 0.9rem;
+}
+
+.selene-related-posts .related-title {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: rgba(148, 163, 184, 0.95);
+    margin-bottom: 0.75rem;
+}
+
+.selene-related-posts .related-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.selene-related-posts .related-item + .related-item {
+    margin-top: 0.35rem;
+}
+
+.selene-related-posts .related-link {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+.selene-related-posts .related-link:hover {
+    text-decoration: underline;
+}
+
+/* 7. RESPONSIVE FOR BLOG CARD */
+
+@media (max-width: 768px) {
+    .selene-blog-shell {
+        padding: 2.5rem 1rem 4rem;
+    }
+
+    .selene-blog-card {
+        padding: 1.8rem 1.5rem 2.4rem;
+        border-radius: 1.5rem;
+        margin: 2.5rem auto 4rem;
+    }
+
+    .selene-blog-featured-image {
+        margin: 0 0 1.75rem;
+        padding: 0.5rem;
+        border-radius: 1.3rem;
+    }
+
+    .selene-blog-body,
+    .selene-blog-precis,
+    .selene-blog-tags-section,
+    .selene-related-posts {
+        max-width: 100%;
+    }
+}
+
+/* Hide Drupal's default meta + entry-number on Selene entries */
+
+.page-node-type-selene-blog .node__meta,
+.page-node-type-selene-blog .field--name-field-entry-number,
+.page-node-type-selene-blog .field--name-field-entry-type {
+    display: none;
+}
+
+/* CRT caret animation */
+
+@keyframes selene-crt-caret {
+    0%, 49%  { opacity: 1; }
+    50%,100% { opacity: 0; }
 }

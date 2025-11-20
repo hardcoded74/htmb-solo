@@ -1,0 +1,6 @@
+name: 'HTMB Selene Blog'
+type: module
+description: 'Provides the Selene Blog content type and display config.'
+core_version_requirement: '^11'
+package: 'HTMB'
+version: '1.0.0'

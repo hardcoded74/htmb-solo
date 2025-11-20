@@ -6,3 +6,14 @@ global:
 
   js:
     js/solo-subtheme-script.js: {}
+selene_blog:
+  css:
+    theme:
+      css/selene-blog.css: {}
+
+      htmb_selene_fonts:
+        version: 1.x
+        css:
+          theme:
+            https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@400;500;600;700&display=swap: { type: external }
+

@@ -1,0 +1,114 @@
+{#
+/**
+ * @file
+ * Selene Blog full node template.
+ */
+#}
+
+<div class="selene-blog-shell selene-blog-page">
+    <article{{ attributes.addClass('selene-blog-article') }}>
+
+        <div class="selene-blog-card">
+
+            {# HERO IMAGE – edge-to-edge inside the glass card #}
+            {% if content.field_featured_image is defined and content.field_featured_image %}
+                <div class="selene-blog-featured-image">
+                    {{ content.field_featured_image }}
+                </div>
+            {% endif %}
+
+            {# HEADER: ENTRY LINE + TITLE + BYLINE #}
+            <header class="selene-blog-header">
+
+                {# Kicker: ENTRY 001 • DATE #}
+                <div class="selene-blog-kicker">
+                    <span class="selene-blog-kicker-label">Entry</span>
+                    <span class="selene-blog-entry-number">
+      {{ node.field_entry_number.value }}
+    </span>
+                    <span class="selene-blog-dot">•</span>
+                    <span class="selene-blog-date">
+      {{ node.created.value|date('F j, Y') }}
+    </span>
+                </div>
+
+                {# Title #}
+                <h1 class="selene-blog-title">
+                    <span>{{ label }}</span>
+                </h1>
+
+                {# Byline with avatar #}
+                <div class="selene-blog-byline">
+                    <div class="selene-blog-avatar">
+                        {{ author_picture }}
+                    </div>
+                    <div class="selene-blog-byline-text">
+                        <div class="selene-blog-author-line">
+                            <span class="selene-blog-author-label">Written by</span>
+                            <span class="selene-blog-author-name">
+          {{ node.getOwner().getDisplayName }}
+        </span>
+                        </div>
+                        <a href="/selene-archive" class="selene-blog-archive-link">← Selene Archive</a>
+                    </div>
+                </div>
+
+                <hr class="selene-blog-divider" />
+
+            </header>
+
+
+
+
+
+
+            {# SELENE’S PRECIS (TL;DR) #}
+            {% if content.field_precis is defined and content.field_precis %}
+                <div class="selene-blog-precis">
+                    <span class="selene-blog-precis-label">SELENE’S PRECIS (TL;DR)</span>
+
+                    <div class="selene-blog-precis-body">
+                        {{ content.field_precis }}
+                    </div>
+                </div>
+
+            {% endif %}
+
+            {# MAIN STORY BODY – use field_article_body only #}
+            <section class="selene-blog-body">
+                {{ content.field_article_body }}
+            </section>
+
+            {# TAGS #}
+            {% if content.field_tags is defined and content.field_tags %}
+                <section class="selene-blog-tags-section">
+                    <div class="selene-blog-tags-header">
+                        <span class="selene-blog-tags-label">Tags:</span>
+                    </div>
+                    <div class="selene-blog-tags-list">
+                        {{ content.field_tags }}
+                    </div>
+                </section>
+            {% endif %}
+
+            {# RELATED POSTS #}
+            {% if related_posts %}
+                <section class="selene-related-posts">
+                    <h3 class="related-title">Related Posts</h3>
+                    <ul class="related-list">
+                        {% for rel in related_posts %}
+                            <li class="related-item">
+                                <a href="{{ rel.url }}" class="related-link">
+                                    {{ rel.title }}
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </section>
+            {% endif %}
+
+        </div> {# /.selene-blog-card #}
+
+    </article>
+</div>
+

@@ -1,0 +1,148 @@
+<?php
+
+/**
+ * @file
+ * Install file for HTMB Selene Blog.
+ */
+
+use Drupal\field\Entity\FieldStorageConfig;
+use Drupal\field\Entity\FieldConfig;
+use Drupal\node\Entity\NodeType;
+use Drupal\taxonomy\Entity\Vocabulary;
+
+/**
+ * Implements hook_install().
+ */
+function htmb_selene_blog_install() {
+  // 1. Create "Selene Blog" node type if it does not already exist.
+  if (!NodeType::load('selene_blog')) {
+    $type = NodeType::create([
+      'type' => 'selene_blog',
+      'name' => 'Selene Blog',
+    ]);
+    $type->save();
+  }
+
+  // 2. Ensure "Blog tags" vocabulary exists.
+  if (!Vocabulary::load('blog_tags')) {
+    $vocab = Vocabulary::create([
+      'vid' => 'blog_tags',
+      'name' => 'Blog tags',
+    ]);
+    $vocab->save();
+  }
+
+  // Helper to create field storage if not exists.
+  $create_storage = function ($field_name, $entity_type, array $definition) {
+    if (!FieldStorageConfig::loadByName($entity_type, $field_name)) {
+      $storage = FieldStorageConfig::create($definition);
+      $storage->save();
+    }
+  };
+
+  // Helper to attach field to bundle if not exists.
+  $create_field = function ($field_name, $entity_type, $bundle, array $definition) {
+    if (!FieldConfig::loadByName($entity_type, $bundle, $field_name)) {
+      $field = FieldConfig::create($definition);
+      $field->save();
+    }
+  };
+
+  $entity_type = 'node';
+  $bundle = 'selene_blog';
+
+  // Featured image.
+  $create_storage('field_featured_image', $entity_type, [
+    'field_name' => 'field_featured_image',
+    'entity_type' => $entity_type,
+    'type' => 'image',
+    'cardinality' => 1,
+    'settings' => [
+      'uri_scheme' => 'public',
+      'target_type' => 'file',
+    ],
+  ]);
+  $create_field('field_featured_image', $entity_type, $bundle, [
+    'field_name' => 'field_featured_image',
+    'entity_type' => $entity_type,
+    'bundle' => $bundle,
+    'label' => 'Featured image',
+    'required' => FALSE,
+  ]);
+
+  // Entry ID (e.g. 000, 001, 002).
+  $create_storage('field_entry_id', $entity_type, [
+    'field_name' => 'field_entry_id',
+    'entity_type' => $entity_type,
+    'type' => 'string',
+    'cardinality' => 1,
+    'settings' => [
+      'max_length' => 16,
+    ],
+  ]);
+  $create_field('field_entry_id', $entity_type, $bundle, [
+    'field_name' => 'field_entry_id',
+    'entity_type' => $entity_type,
+    'bundle' => $bundle,
+    'label' => 'Entry ID',
+    'required' => FALSE,
+    'settings' => [
+      'display_description' => TRUE,
+    ],
+  ]);
+
+  // Article body.
+  $create_storage('field_article_body', $entity_type, [
+    'field_name' => 'field_article_body',
+    'entity_type' => $entity_type,
+    'type' => 'text_long',
+    'cardinality' => 1,
+  ]);
+  $create_field('field_article_body', $entity_type, $bundle, [
+    'field_name' => 'field_article_body',
+    'entity_type' => $entity_type,
+    'bundle' => $bundle,
+    'label' => 'Article body',
+    'required' => TRUE,
+    'settings' => [
+      'display_summary' => TRUE,
+    ],
+  ]);
+
+  // Precis.
+  $create_storage('field_precis', $entity_type, [
+    'field_name' => 'field_precis',
+    'entity_type' => $entity_type,
+    'type' => 'text_long',
+    'cardinality' => 1,
+  ]);
+  $create_field('field_precis', $entity_type, $bundle, [
+    'field_name' => 'field_precis',
+    'entity_type' => $entity_type,
+    'bundle' => $bundle,
+    'label' => 'Precis',
+    'required' => FALSE,
+  ]);
+
+  // Tags.
+  $create_storage('field_tags', $entity_type, [
+    'field_name' => 'field_tags',
+    'entity_type' => $entity_type,
+    'type' => 'entity_reference',
+    'settings' => [
+      'target_type' => 'taxonomy_term',
+      'handler' => 'default',
+      'handler_settings' => [
+        'target_bundles' => ['blog_tags' => 'blog_tags'],
+      ],
+    ],
+    'cardinality' => -1,
+  ]);
+  $create_field('field_tags', $entity_type, $bundle, [
+    'field_name' => 'field_tags',
+    'entity_type' => $entity_type,
+    'bundle' => $bundle,
+    'label' => 'Tags',
+    'required' => FALSE,
+  ]);
+}

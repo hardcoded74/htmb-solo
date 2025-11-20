@@ -18,3 +18,12 @@ function solo_subtheme_preprocess_block(array &$variables) {
     $variables['selene_is_online'] = ((string) $account->id() === '2');
   }
 }
+use Drupal\Core\State\StateInterface;
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function solo_subtheme_preprocess_page(array &$variables) {
+  // Global ‘is Selene online?’ flag. Defaults to FALSE.
+  $variables['selene_is_online'] = \Drupal::state()->get('selene_is_online', FALSE);
+}

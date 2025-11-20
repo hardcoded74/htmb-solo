@@ -27,21 +27,21 @@ class HelpBlock extends BlockBase implements ContainerFactoryPluginInterface {
    *
    * @var \Drupal\Core\Extension\ModuleHandlerInterface
    */
-  protected $moduleHandler;
+  protected ModuleHandlerInterface $moduleHandler;
 
   /**
    * The current request.
    *
    * @var \Symfony\Component\HttpFoundation\Request
    */
-  protected $request;
+  protected Request $request;
 
   /**
    * The current route match.
    *
    * @var \Drupal\Core\Routing\RouteMatchInterface
    */
-  protected $routeMatch;
+  protected RouteMatchInterface $routeMatch;
 
   /**
    * Creates a HelpBlock instance.
@@ -59,7 +59,14 @@ class HelpBlock extends BlockBase implements ContainerFactoryPluginInterface {
    * @param \Drupal\Core\Routing\RouteMatchInterface $route_match
    *   The current route match.
    */
-  public function __construct(array $configuration, $plugin_id, $plugin_definition, Request $request, ModuleHandlerInterface $module_handler, RouteMatchInterface $route_match) {
+  public function __construct(
+    array $configuration,
+    $plugin_id,
+    $plugin_definition,
+    Request $request,
+    ModuleHandlerInterface $module_handler,
+    RouteMatchInterface $route_match
+  ) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
 
     $this->request = $request;
@@ -85,27 +92,54 @@ class HelpBlock extends BlockBase implements ContainerFactoryPluginInterface {
    * {@inheritdoc}
    */
   public function build() {
-    // Do not show on a 403 or 404 page.
-    if ($this->request->attributes->has('exception')) {
+    $build_items = [];
+
+    $route_name = $this->routeMatch->getRouteName();
+    $route_match = $this->routeMatch;
+
+    // Ask all modules for their help text for this route.
+    $results = $this->moduleHandler->invokeAll('help', [$route_name, $route_match]);
+
+    foreach ($results as $help) {
+      if (empty($help)) {
+        continue;
+      }
+
+      if (is_array($help)) {
+        $build_items[] = $help;
+      }
+      else {
+        $build_items[] = [
+          '#markup' => $help,
+        ];
+      }
+    }
+
+    // No help for this route.
+    if (empty($build_items)) {
       return [];
     }
 
-    $build = [];
-    $this->moduleHandler->invokeAllWith('help', function (callable $hook, string $module) use (&$build) {
-      // Don't add empty strings to $build array.
-      if ($help = $hook($this->routeMatch->getRouteName(), $this->routeMatch)) {
-        // Convert strings to #markup render arrays so that they will XSS admin
-        // filtered.
-        $build[] = is_array($help) ? $help : ['#markup' => $help];
-      }
-    });
-    return $build;
+    // If there is only one item, just return that render array.
+    if (count($build_items) === 1) {
+      return $build_items[0];
+    }
+
+    // Otherwise, return a list of help items.
+    return [
+      '#theme' => 'item_list',
+      '#items' => $build_items,
+      '#attributes' => [
+        'class' => ['help-items'],
+      ],
+    ];
   }
 
   /**
    * {@inheritdoc}
    */
   public function getCacheContexts() {
+    // Help text depends on the current route.
     return Cache::mergeContexts(parent::getCacheContexts(), ['route']);
   }
 
