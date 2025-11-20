@@ -1,0 +1,32 @@
+{#
+/**
+ * @file
+ * Theme override for the site branding block.
+ *
+ * This renders the neon rail, centered orb, and taglines.
+ */
+#}
+
+<div class="htmb-header-shell">
+    <div class="htmb-header-rail">
+        <div class="htmb-header-side htmb-header-side--left">
+            <span class="htmb-header-title">HEY THAT'S MY BOT</span>
+        </div>
+
+        <div class="htmb-header-orb">
+            {% if site_logo %}
+                <a href="{{ path('<front>') }}" title="{{ 'Home'|t }}" rel="home" class="htmb-header-logo-link">
+                    <img
+                            src="{{ site_logo }}"
+                            alt="{{ 'Home'|t }}"
+                            class="htmb-header-logo-img"
+                    />
+                </a>
+            {% endif %}
+        </div>
+
+        <div class="htmb-header-side htmb-header-side--right">
+            <span class="htmb-header-title">THE REFLECTION LIVES</span>
+        </div>
+    </div>
+</div>
